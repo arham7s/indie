@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IndieSemiC explainer</title>
+<meta name="claude:search" content="A simple, page-by-page explainer of IndieSemiC, an Indian startup moving from making wireless modules to designing its own computer chips. Every page has a name in a top menu and a picture: what a chip is, flip-the-switches binary demo, how a chip is made like baking, a shared wafer, the Sabarmati chips, price, market, money, and founder questions. Written in plain words, like a kids' science book for a startup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#e2e2e2,#2b2b2b);--mint:#b8f5d0;--mk:light-dark(#0b0b0b,#b8f5d0);--field:light-dark(#b8f5d0,#123222);--fk:light-dark(#0b0b0b,#dffbe9);--card:light-dark(#f4f4f4,#171717);--warn:light-dark(#b3261e,#ff8a80);--blue:light-dark(#2b59c3,#8fb0ff);--amber:light-dark(#9a6300,#ffc861)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .45em}
+h2{font-size:clamp(28px,4.2vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em;max-width:66ch}
+button{font:inherit;color:inherit;cursor:pointer}
+svg text{font-family:Inter,sans-serif}
+:focus-visible{outline:3px solid var(--mk);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+#top{position:fixed;inset:0 0 auto;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+#r1{display:flex;align-items:center;gap:12px;height:44px;padding:0 16px}
+#r1 b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px}
+#r1 span{margin-left:auto;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:thin}
+#tabs button{flex:none;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:14.5px;font-weight:500;white-space:nowrap}
+#tabs button i{font-style:normal;color:var(--mut);margin-right:6px;font-variant-numeric:tabular-nums}
+#tabs button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tabs button[aria-current=true] i{color:var(--mint)}
+#deck{position:fixed;inset:98px 0 66px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;width:100%;scroll-snap-align:start;overflow-y:auto;padding:24px 16px 48px}
+.in{max-width:1180px;margin:0 auto}
+.kick{display:inline-block;font-size:14px;font-weight:600;padding:4px 12px;border-radius:14px;background:var(--field);color:var(--fk);margin-bottom:10px}
+#bot{position:fixed;inset:auto 0 0;height:66px;display:flex;align-items:center;gap:10px;padding:0 16px;border-top:1px solid var(--line);background:var(--bg);z-index:5}
+.nb{min-height:46px;padding:0 18px;border-radius:23px;border:1px solid var(--ink);background:var(--bg);font-weight:600;font-size:15px;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb.pri{background:var(--ink);color:var(--bg);margin-left:auto}
+.nb:disabled{opacity:.3;cursor:default}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.field{background:var(--field);color:var(--fk);border-radius:16px;padding:20px}
+.card{background:var(--card);border-radius:14px;padding:16px}
+.pic{width:100%;height:auto;display:block}
+.say{font-size:19px;font-weight:500;max-width:60ch}
+.easy{background:var(--card);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:16px}
+.easy b:first-child{font-family:"Space Grotesk"}
+.flag{border-left:4px solid var(--warn);padding:8px 0 8px 14px;margin:14px 0;font-size:16px}
+.good{border-left:4px solid #2e9e60;padding:8px 0 8px 14px;margin:14px 0;font-size:16px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.kv div{background:var(--card);border-radius:12px;padding:12px}
+.kv b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:26px;line-height:1.1}
+.kv span{font-size:14px;color:var(--mut)}
+.big{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(36px,5vw,58px);font-weight:700;line-height:1}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opt{min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:500}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:160px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:15px}
+.br .t{height:28px;background:var(--card);border-radius:6px;overflow:hidden}
+.br .t i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.br span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.br{grid-template-columns:105px minmax(0,1fr) 58px;font-size:13.5px}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+
+/* polish */
+:root{--bg:light-dark(#f4f7f5,#0a0e0c);--card:light-dark(#ffffff,#141a17);--line:light-dark(#dfe6e2,#26302b)}
+body{background:var(--bg)}
+#top{background:#0b1410;border-bottom:1px solid #1d2c24;color:#eef7f1}
+#r1 span{color:#a9bfb2}
+#r1 b::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:#b8f5d0;margin-right:9px;vertical-align:-1px}
+#tabs button{background:transparent;color:#cfe0d6;border-color:#2a3d33}
+#tabs button i{color:#6f8d7c}
+#tabs button:hover{border-color:#b8f5d0}
+#tabs button[aria-current=true]{background:#b8f5d0;color:#0b1410;border-color:#b8f5d0}
+#tabs button[aria-current=true] i{color:#0b1410}
+#bot{background:var(--bg)}
+.kick{font-size:13.5px;padding:5px 12px 5px 10px;background:var(--ink);color:var(--bg)}
+.kick::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:#b8f5d0;margin-right:8px;vertical-align:1px}
+h2{letter-spacing:-.015em}
+.card,.kv div,.easy,.zoom div,.bk,.sp,.lay,.step,.qc,#gl div{box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px -10px rgba(0,0,0,.18)}
+.card,.kv div,.easy,.zoom div,#gl div{border:1px solid var(--line)}
+.field{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.easy{border-left:4px solid #2e9e60}
+.kv b{color:var(--ink)}
+.bk,.sp,.lay,.step,.opt,.qc{background:var(--card)}
+.qc{background:var(--card)}
+.qg div{background:var(--bg)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header id="top">
+<div id="r1"><b>IndieSemiC, made simple</b><span id="count"></span></div>
+<nav id="tabs" aria-label="Pages"></nav>
+</header>
+
+<main id="deck">
+
+<!-- 0 HOME -->
+<section class="pg hero" data-t="Home">
+<style>
+.hero{background:#0b1410;color:#eef7f1;position:relative}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center;padding-top:8px}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero .tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:#b8f5d0;border:1px solid #2c4a3a;border-radius:20px;padding:5px 12px;margin-bottom:16px}
+.hero .tag i{width:8px;height:8px;border-radius:50%;background:#b8f5d0;display:inline-block}
+.hero h1{font-size:clamp(52px,8vw,96px);letter-spacing:-.02em;margin:0 0 12px;color:#fff;line-height:1}
+.hero h1 span{color:#b8f5d0}
+.hero .lede{font-size:clamp(19px,2.1vw,23px);line-height:1.45;color:#dbe9e0;max-width:34ch;margin-bottom:22px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 20px}
+@media(max-width:560px){.trio{grid-template-columns:minmax(0,1fr)}}
+.trio div{background:#13211a;border:1px solid #23392d;border-radius:14px;padding:14px}
+.trio small{display:block;font-size:12.5px;font-weight:600;color:#b8f5d0;margin-bottom:4px}
+.trio b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;color:#fff;line-height:1.2;margin-bottom:4px}
+.trio span{font-size:14px;color:#a9bfb2}
+.nums{display:flex;flex-wrap:wrap;gap:22px;margin:4px 0 22px}
+.nums div b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;color:#fff;line-height:1}
+.nums div span{font-size:13.5px;color:#a9bfb2}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta button{min-height:50px;padding:0 22px;border-radius:25px;font-weight:600;font-size:16px;border:1px solid #b8f5d0;background:transparent;color:#b8f5d0}
+.cta button.go{background:#b8f5d0;color:#0b1410}
+#bigchip{width:100%;height:auto;display:block}
+#bigchip .tr{stroke:#2e6b4c;stroke-width:3;fill:none}
+#bigchip .pulse{stroke:#b8f5d0;stroke-width:3;fill:none;stroke-dasharray:18 220;animation:flow 3.2s linear infinite}
+#bigchip .pulse:nth-of-type(2n){animation-delay:-1.4s}
+@keyframes flow{to{stroke-dashoffset:-238}}
+.toc{grid-column:1/-1;margin-top:10px}
+.toc h3{color:#fff;margin-bottom:12px}
+.tocg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tocg div{background:#13211a;border:1px solid #23392d;border-radius:14px;padding:14px}
+.tocg small{display:block;font-size:12.5px;font-weight:600;color:#b8f5d0;margin-bottom:8px}
+.tocg button{display:block;width:100%;text-align:left;background:none;border:0;color:#eef7f1;font-size:15px;padding:7px 0;min-height:36px;border-top:1px solid #23392d}
+.tocg button:first-of-type{border-top:0}
+.tocg button:hover{color:#b8f5d0}
+.tocg button em{font-style:normal;color:#6f8d7c;margin-right:8px;font-variant-numeric:tabular-nums}
+</style>
+<div class="in">
+<div>
+<span class="tag"><i></i>Founder meeting prep · PJ Vector pitch deck · Nov 2026</span>
+<h1>Indie<span>SemiC</span></h1>
+<p class="lede">An Ahmedabad startup that makes the tiny <b style="color:#fff">"talking parts"</b> inside smart gadgets, and is now building <b style="color:#b8f5d0">India's own brain chip</b> to put inside them.</p>
+<div class="trio">
+<div><small>TODAY</small><b>Wireless modules</b><span>Stamp‑sized boards that let meters, mice and trackers talk over Bluetooth, Wi‑Fi or LoRa</span></div>
+<div><small>NEXT · 2027</small><b>Sabarmati‑1 chip</b><span>Their own small, low‑power brain chip for everyday gadgets</span></div>
+<div><small>LATER · 2029+</small><b>Sabarmati‑2 chip</b><span>A Lego‑style chip for gadgets with screens and cameras</span></div>
+</div>
+<div class="nums">
+<div><b>₹50 Cr</b><span>raising now</span></div>
+<div><b>₹2 Cr</b><span>sales in FY26</span></div>
+<div><b>100+</b><span>customers</span></div>
+<div><b>20+</b><span>module types</span></div>
+</div>
+<div class="cta"><button class="go" data-go="The story">Start the tour →</button><button data-go="Questions to ask">Jump to founder questions</button></div>
+</div>
+<div>
+<svg id="bigchip" viewBox="0 0 440 440" role="img" aria-label="Illustration of the Sabarmati-1 chip with signals flowing in">
+<g id="traces"></g>
+<rect x="120" y="120" width="200" height="200" rx="22" fill="#060a08" stroke="#2e6b4c" stroke-width="2"/>
+<g id="pins"></g>
+<rect x="150" y="150" width="140" height="140" rx="12" fill="#b8f5d0"/>
+<g fill="#0b1410" opacity=".14" id="grid"></g>
+<text x="220" y="212" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" fill="#0b1410">Sabarmati‑1</text>
+<text x="220" y="236" text-anchor="middle" font-size="13" fill="#0b1410">64‑bit RISC‑V brain</text>
+<text x="220" y="256" text-anchor="middle" font-size="12" fill="#0b1410">Made in India (planned)</text>
+</svg>
+</div>
+<div class="toc">
+<h3>What's inside this explainer</h3>
+<div class="tocg" id="toc"></div>
+</div>
+</div>
+</section>
+
+<!-- 1 -->
+<section class="pg" data-t="The story">
+<div class="in split">
+<div>
+<span class="kick">The whole story in one picture</span>
+<h2>They sell the "walkie‑talkie" part of gadgets. Now they want to make the brain inside it.</h2>
+<p class="say">IndieSemiC is a small company from Ahmedabad. Today it makes little boards called <b>modules</b>. When you put one inside a gadget, the gadget can talk wirelessly, like a mouse talking to a laptop, or an electricity meter sending its reading to the office.</p>
+<p>The <b>chip</b> on each module is the tiny brain, and right now they buy it from other companies. Their big plan is to design their <b>own</b> chip, called <b>Sabarmati‑1</b>, and put it inside their own modules.</p>
+<div class="easy"><b>Why?</b> Selling the module is like selling a sandwich made with someone else's bread. You earn a little. Baking your own bread, owning the chip, is where the real money is.</div>
+<div class="kv">
+<div><b>₹50 Cr</b><span>money they want</span></div>
+<div><b>₹2 Cr</b><span>sales last year (FY26)</span></div>
+<div><b>100+</b><span>customers</span></div>
+<div><b>June '27</b><span>own chip ready (plan)</span></div>
+</div>
+</div>
+<div class="field">
+<svg class="pic" viewBox="0 0 420 380" role="img" aria-label="Today they buy the chip; tomorrow they make it">
+<text x="20" y="30" font-size="17" font-weight="700" fill="currentColor">TODAY</text>
+<rect x="20" y="45" width="380" height="130" rx="14" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<rect x="40" y="70" width="80" height="80" rx="8" fill="#555"/><text x="80" y="115" text-anchor="middle" font-size="12" fill="#fff">bought chip</text>
+<text x="140" y="115" font-size="26" fill="currentColor">→</text>
+<rect x="175" y="65" width="100" height="90" rx="10" fill="#1f5c3d"/><rect x="200" y="85" width="50" height="50" rx="4" fill="#555"/><text x="225" y="172" text-anchor="middle" font-size="12" fill="currentColor">their module</text>
+<text x="290" y="115" font-size="26" fill="currentColor">→</text>
+<rect x="325" y="75" width="60" height="70" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="355" y="115" text-anchor="middle" font-size="11" fill="currentColor">gadget</text>
+<text x="20" y="225" font-size="17" font-weight="700" fill="currentColor">TOMORROW (THE PLAN)</text>
+<rect x="20" y="240" width="380" height="130" rx="14" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<rect x="40" y="265" width="80" height="80" rx="8" fill="#0b0b0b"/><rect x="52" y="277" width="56" height="56" rx="4" fill="#b8f5d0"/><text x="80" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#0b0b0b">OWN chip</text>
+<text x="140" y="310" font-size="26" fill="currentColor">→</text>
+<rect x="175" y="260" width="100" height="90" rx="10" fill="#1f5c3d"/><rect x="200" y="280" width="50" height="50" rx="4" fill="#b8f5d0"/><text x="225" y="367" text-anchor="middle" font-size="12" fill="currentColor">their module</text>
+<text x="290" y="310" font-size="26" fill="currentColor">→</text>
+<rect x="325" y="270" width="60" height="70" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="355" y="310" text-anchor="middle" font-size="11" fill="currentColor">gadget</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="What is a chip?">
+<style>
+.zoom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.zoom{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zoom div{background:var(--card);border-radius:14px;padding:10px;text-align:center;font-size:14.5px}
+.zoom b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:16px;margin-top:6px}
+</style>
+<div class="in">
+<span class="kick">Basics: what is a chip?</span>
+<h2>A chip is a tiny brain made of billions of on/off switches</h2>
+<p class="say">Take any smart gadget, open it, and zoom in. You'll find a green board, a small black square on it (the chip), and inside that square, billions of switches smaller than a germ.</p>
+<div class="zoom">
+<div><svg class="pic" viewBox="0 0 120 100"><rect x="25" y="10" width="70" height="80" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><rect x="38" y="24" width="44" height="26" rx="3" fill="var(--mint)" stroke="currentColor"/><text x="60" y="42" text-anchor="middle" font-size="11" fill="#0b0b0b">1234</text><circle cx="60" cy="70" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>1. Gadget</b>A smart electricity meter</div>
+<div><svg class="pic" viewBox="0 0 120 100"><rect x="10" y="15" width="100" height="70" rx="6" fill="#1f5c3d"/><rect x="45" y="35" width="30" height="30" rx="3" fill="#0b0b0b"/><g fill="#e7c060"><rect x="20" y="25" width="10" height="5"/><rect x="20" y="40" width="10" height="5"/><rect x="90" y="60" width="10" height="10"/></g><path d="M30 28 H45 M75 50 H95" stroke="#e7c060" stroke-width="1.5"/></svg><b>2. Open it</b>A green board with parts</div>
+<div><svg class="pic" viewBox="0 0 120 100"><rect x="30" y="20" width="60" height="60" rx="5" fill="#0b0b0b"/><g stroke="#999" stroke-width="3"><line x1="20" y1="30" x2="30" y2="30"/><line x1="20" y1="45" x2="30" y2="45"/><line x1="20" y1="60" x2="30" y2="60"/><line x1="90" y1="30" x2="100" y2="30"/><line x1="90" y1="45" x2="100" y2="45"/><line x1="90" y1="60" x2="100" y2="60"/></g><text x="60" y="55" text-anchor="middle" font-size="12" fill="#b8f5d0">CHIP</text></svg><b>3. The chip</b>Smaller than a fingernail</div>
+<div><svg class="pic" viewBox="0 0 120 100" id="sw"></svg><b>4. Inside the chip</b>Billions of tiny switches</div>
+</div>
+<div class="split" style="margin-top:18px">
+<div>
+<h3>Try it: flip the switches</h3>
+<p>Each switch is either <b>off (0)</b> or <b>on (1)</b>. Line some up in a row and together they make a number. That's how a chip thinks: everything, even photos and music, is just switches being on or off, really fast.</p>
+<div class="easy"><b>Remember this for later:</b> a row of 8 switches can count to 255. A row of 32 can count to about 4 billion. A row of <b>64</b> can count to a number with 20 digits. When people say a chip is "64‑bit", they mean it works with rows of 64 switches at a time.</div>
+</div>
+<div class="field">
+<div id="bits" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"></div>
+<p style="text-align:center;margin:14px 0 0">These 8 switches make the number</p>
+<div class="big" id="bitn" style="text-align:center">0</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="The layers">
+<style>
+.lay{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);text-align:left;width:100%;margin-bottom:8px}
+.lay[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+.lay .n{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:18px;flex:1}
+.lay .tg{font-size:13px;padding:3px 10px;border-radius:10px;background:var(--card)}
+.lay.us .tg{background:var(--mint);color:#0b0b0b}
+</style>
+<div class="in split">
+<div>
+<span class="kick">Basics: the four layers of a gadget</span>
+<h2>Every gadget is built like a house, in four layers</h2>
+<p class="say">The board is the floor. Wires and small parts are the plumbing. The module is the phone line. The chip is the person living there and doing all the thinking.</p>
+<p>The two top layers are called "active" because they do things: think and talk. The bottom two just carry power around. <b>IndieSemiC works in the top two.</b> Tap each layer.</p>
+<div class="easy"><b>Simple rule:</b> the closer you get to the chip, the harder it is to build, and the more money you make on each piece.</div>
+</div>
+<div>
+<div id="stk"></div>
+<div class="card" id="stkd" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="What is a module?">
+<style>
+#mod .hs{cursor:pointer}
+#mod .hs circle{fill:var(--mint);stroke:#0b0b0b;stroke-width:2}
+#mod .hs.on circle{fill:#0b0b0b;stroke:var(--mint)}
+#mod .hs text{font:700 13px "Space Grotesk";fill:#0b0b0b;pointer-events:none}
+#mod .hs.on text{fill:var(--mint)}
+</style>
+<div class="in split">
+<div>
+<span class="kick">Product today: the module</span>
+<h2>A module is a ready‑to‑use "talking kit"</h2>
+<p class="say">A radio chip on its own is like a phone with no SIM, no battery and no case. A <b>module</b> puts everything it needs onto one stamp‑sized board, so a gadget maker can just stick it on and it works.</p>
+<p>It even comes with the government permission slips (radio licences such as FCC, CE and WPC) already done. That saves customers months.</p>
+<div class="kv">
+<div><b>20+</b><span>types of modules</span></div>
+<div><b>100K+</b><span>sold (they say)</span></div>
+<div><b>28%</b><span>profit on each (before costs)</span></div>
+</div>
+<p class="small mut">Their modules speak Bluetooth (BLE), Wi‑Fi and LoRa. LoRa is a slow but very long‑range radio, good for meters far away.</p>
+</div>
+<div>
+<div class="field" style="padding:12px">
+<svg id="mod" class="pic" viewBox="0 0 420 300" role="img" aria-label="Parts of a module, tap the numbers">
+<rect x="40" y="40" width="340" height="230" rx="12" fill="#1f5c3d"/>
+<rect x="60" y="60" width="220" height="190" rx="8" fill="#c9cfcc" stroke="#8a908d" stroke-width="2"/>
+<rect x="120" y="100" width="100" height="100" rx="4" fill="#0b0b0b"/>
+<text x="170" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#b8f5d0">CHIP</text>
+<rect x="232" y="100" width="34" height="22" rx="3" fill="#e8e8e8" stroke="#555"/>
+<g fill="#7a5a3a"><rect x="80" y="110" width="20" height="9"/><rect x="80" y="130" width="20" height="9"/><rect x="80" y="150" width="20" height="9"/><rect x="80" y="170" width="20" height="9"/></g>
+<path d="M300 70 h50 v30 h-36 v30 h36 v30 h-36 v30 h36" fill="none" stroke="#e7c060" stroke-width="5"/>
+<g fill="#e7c060"><rect x="44" y="262" width="12" height="8"/><rect x="74" y="262" width="12" height="8"/><rect x="104" y="262" width="12" height="8"/><rect x="134" y="262" width="12" height="8"/><rect x="164" y="262" width="12" height="8"/><rect x="194" y="262" width="12" height="8"/><rect x="224" y="262" width="12" height="8"/><rect x="254" y="262" width="12" height="8"/></g>
+<g id="hots"></g>
+</svg>
+</div>
+<div class="card" id="modd" style="margin-top:12px" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="How a chip is made">
+<style>
+.bake{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.bk{border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:10px;text-align:center;position:relative}
+.bk[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+.bk svg{width:56px;height:56px;display:block;margin:0 auto 4px}
+.bk b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px;line-height:1.15}
+.bk small{display:block;color:var(--mut);font-size:12.5px}
+.bk.done::after,.bk.now::after{content:"";position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:#2e9e60}
+.bk.now::after{background:var(--warn)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:8px 0 12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.who{display:inline-block;font-size:13px;padding:2px 10px;border-radius:10px;background:var(--mint);color:#0b0b0b}
+.who.p{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+</style>
+<div class="in">
+<span class="kick">How it works: making a chip</span>
+<h2>Making a chip is like baking a cake, in a bakery you don't own</h2>
+<p class="say">IndieSemiC writes the <b>recipe</b> (the chip design). A giant factory called a <b>foundry</b> does the baking. This takes about 18 months. Tap each step.</p>
+<div class="legend"><span><i style="background:#2e9e60"></i>done (they say)</span><span><i style="background:var(--warn)"></i>where they said they were in Sept '26</span></div>
+<div class="bake" id="bake"></div>
+<div class="card" id="baked" style="margin-top:12px" aria-live="polite"></div>
+<div class="flag">The deck is dated November 2026 but still shows September's step, "send recipe to factory", as the current step. Ask whether it has actually been sent.</div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="Test chip vs real chip">
+<div class="in split">
+<div>
+<span class="kick">How it works: test runs and real runs</span>
+<h2>Chips are printed many at a time on a round silicon plate</h2>
+<p class="say">The foundry prints chips onto a round plate called a <b>wafer</b>, like cookies on a tray. One wafer can hold thousands of chips.</p>
+<p>A full tray of your own costs a lot. So small companies first share a tray with others, like a <b>carpool</b>. That's called an <b>MPW</b> (shared wafer). It's cheap and good for testing, but you only get a few chips.</p>
+<p>Switch between the two to see the difference.</p>
+<div class="opts" id="wopt">
+<button class="opt" aria-pressed="true" data-w="mpw">Shared tray (test)</button>
+<button class="opt" aria-pressed="false" data-w="own">Own tray (real production)</button>
+</div>
+<div class="easy" id="wtxt"></div>
+<div class="flag">IndieSemiC's only finished chip so far is a <b>shared‑tray test chip</b>. It's a simpler 32‑bit chip built with a free, ready‑made "starter kit" design called Caravel, on an old, large‑size process (130 nm). The company that ran those shared trays, Efabless, shut down in early 2025. This shows they can get a design through the steps. It is not the same as making their 64‑bit chip in large numbers.</div>
+</div>
+<div class="field">
+<svg class="pic" id="wafer" viewBox="0 0 360 360" role="img" aria-label="A wafer with chips"></svg>
+<div id="wleg" class="small" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px"></div>
+</div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="Sabarmati‑1 (their chip)">
+<style>
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.sp{text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px;min-height:104px}
+.sp[aria-pressed=true]{border-color:var(--ink);background:var(--field);color:var(--fk)}
+.sp small{display:block;font-size:13px;opacity:.75}
+.sp b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:21px;line-height:1.1;margin:4px 0}
+</style>
+<div class="in">
+<span class="kick">Product tomorrow: Sabarmati‑1</span>
+<h2>Sabarmati‑1: a small, cheap brain for everyday gadgets</h2>
+<p class="say">This kind of chip is called a <b>microcontroller</b>. It does one job, all day, using very little power: running a fan, counting electricity, sending a mouse click. Every spec below has an everyday comparison. Tap one.</p>
+<div class="split">
+<div>
+<div class="specs" id="specs"></div>
+</div>
+<div>
+<div class="field" style="padding:12px"><svg class="pic" id="s1pic" viewBox="0 0 400 300" role="img" aria-label="Sabarmati-1 chip parts"></svg></div>
+<div class="card" id="specd" style="margin-top:12px" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="What they own">
+<style>
+.own{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:10px}
+.own i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+</style>
+<div class="in split">
+<div>
+<span class="kick">Product tomorrow: whose parts are inside?</span>
+<h2>RISC‑V is a free "language" for chip brains, and that helps a lot</h2>
+<p class="say">Every chip brain understands a basic set of commands, like a language. One popular language, <b>ARM</b>, charges a fee to use it. <b>RISC‑V</b> is free for anyone. That's why a small Indian company can build a chip brain without paying ARM.</p>
+<p>But "own chip" doesn't mean every part was made by them. Like most first chips, Sabarmati‑1 mixes their own work with borrowed and hired parts. The picture shows which part comes from where, going by the deck and news reports.</p>
+<div class="easy"><b>Why it matters:</b> what you build yourself is what you truly own, and it's hard for others to copy. Borrowed parts can carry fees or rules. Ask them to list exactly what is theirs.</div>
+</div>
+<div class="field">
+<svg class="pic" viewBox="0 0 400 320" role="img" aria-label="Ownership map of Sabarmati-1">
+<rect x="20" y="20" width="360" height="280" rx="16" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<text x="36" y="46" font-size="14" font-weight="700" fill="currentColor">Inside the Sabarmati‑1 package</text>
+<rect x="40" y="62" width="150" height="100" rx="10" fill="#f3d9a4"/><text x="115" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#0b0b0b">Brain core</text><text x="115" y="120" text-anchor="middle" font-size="12" fill="#0b0b0b">VEGA design from</text><text x="115" y="136" text-anchor="middle" font-size="12" fill="#0b0b0b">C‑DAC (govt lab)</text>
+<rect x="210" y="62" width="150" height="100" rx="10" fill="#c9d7ff"/><text x="285" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#0b0b0b">LoRa radio</text><text x="285" y="120" text-anchor="middle" font-size="12" fill="#0b0b0b">from Semtech (USA),</text><text x="285" y="136" text-anchor="middle" font-size="12" fill="#0b0b0b">placed in same package</text>
+<rect x="40" y="176" width="320" height="58" rx="10" fill="#b8f5d0"/><text x="200" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#0b0b0b">Rest of the chip design + software</text><text x="200" y="220" text-anchor="middle" font-size="12" fill="#0b0b0b">IndieSemiC's own work (they say)</text>
+<rect x="40" y="246" width="320" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><text x="200" y="271" text-anchor="middle" font-size="12.5" fill="currentColor">Physical layout: hired Indian partner firms</text>
+</svg>
+<div class="own"><span><i style="background:#b8f5d0"></i>their own</span><span><i style="background:#f3d9a4"></i>borrowed from govt lab</span><span><i style="background:#c9d7ff"></i>bought from another company</span><span><i style="border:2px dashed currentColor"></i>hired help</span></div>
+</div>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="Price fight">
+<div class="in split">
+<div>
+<span class="kick">Competition: the price fight</span>
+<h2>The chip has to cost about ₹85 or less, and still make a profit</h2>
+<p class="say">For these small chips, the winner is usually whoever is <b>cheapest</b> in huge numbers. If you take each market size in the deck and divide it by the number of chips sold, you get the price one chip sells for. Most land at around <b>$1 (about ₹85)</b> or less.</p>
+<p>The deck also plans to keep about 40% of the price as profit (before other costs), on their very first chip. Chinese chip makers sell copies of popular chips very cheaply and in huge numbers. India buys about $2.1 billion of these chips from China every year.</p>
+<div class="flag">This is the single biggest business question: <b>how will a first‑time Indian chip beat Chinese prices and still make money?</b></div>
+</div>
+<div>
+<div class="field">
+<h3>What one chip sells for, by market</h3>
+<svg class="pic" id="ladder" viewBox="0 0 420 300" role="img" aria-label="Price per chip by market"></svg>
+</div>
+<table class="stack" style="margin-top:14px">
+<thead><tr><th>Rival</th><th>Why customers like it</th></tr></thead>
+<tbody>
+<tr><td>STM32 (Europe)</td><td>The default choice. Everyone knows how to use it</td></tr>
+<tr><td>Chinese copies (GD32, CH32)</td><td>Very cheap, work almost the same</td></tr>
+<tr><td>ESP32 (China)</td><td>Already free RISC‑V, with Wi‑Fi built in, and cheap</td></tr>
+<tr><td><b>Sabarmati‑1</b></td><td>Made in India, comes with their modules and software, government support</td></tr>
+</tbody></table>
+<p class="small mut">Rival list is general market background, not from the deck.</p>
+</div>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="Sabarmati‑2 (next chip)">
+<style>
+#chiplet .cp{cursor:pointer}
+</style>
+<div class="in split">
+<div>
+<span class="kick">Product later: Sabarmati‑2</span>
+<h2>Chip number two is built like Lego bricks</h2>
+<p class="say">Instead of one big chip, Sabarmati‑2 uses several small chips, called <b>chiplets</b>, sitting side by side in one package. It's like Lego: snap a "brain" brick next to a "screen" brick or a "camera" brick.</p>
+<p>It's meant for gadgets with screens or cameras: smart displays, factory control screens, car dashboards, security cameras. They say about 40% of the design is reused from chip one.</p>
+<div class="flag">Two things sound bigger than they are. (1) Snapping chiplets together needs special, expensive packaging that India barely has. (2) The deck says it has "HBM" memory. HBM is super‑expensive memory used in AI supercomputers, and it would be very unusual in a cheap screen chip. Ask what they really mean.</div>
+<p class="small mut">This chip comes after Sabarmati‑1. Its sales only start around FY30 in their plan.</p>
+</div>
+<div class="field">
+<svg id="chiplet" class="pic" viewBox="0 0 400 300" role="img" aria-label="Chiplets inside one package; tap a brick">
+<rect x="20" y="30" width="360" height="245" rx="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="34" y="54" font-size="13.5" fill="currentColor">One package, 8×8 mm (about the size of a fingernail)</text>
+<g class="cp" data-k="cpu"><rect x="150" y="90" width="100" height="100" rx="10" fill="#0b0b0b"/><circle cx="168" cy="108" r="5" fill="#b8f5d0"/><circle cx="232" cy="108" r="5" fill="#b8f5d0"/><text x="200" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#b8f5d0">Brain</text><text x="200" y="165" text-anchor="middle" font-size="11" fill="#b8f5d0">from chip one</text></g>
+<g class="cp" data-k="disp"><rect x="40" y="100" width="90" height="80" rx="10" fill="#c9d7ff"/><rect x="58" y="114" width="54" height="34" rx="3" fill="#0b0b0b"/><text x="85" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b0b0b">Screen</text></g>
+<g class="cp" data-k="cam"><rect x="270" y="100" width="90" height="80" rx="10" fill="#f3d9a4"/><circle cx="315" cy="130" r="15" fill="#0b0b0b"/><circle cx="315" cy="130" r="6" fill="#f3d9a4"/><text x="315" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b0b0b">Camera</text></g>
+<g class="cp" data-k="mem"><rect x="140" y="203" width="120" height="54" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="200" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Memory</text><text x="200" y="245" text-anchor="middle" font-size="11.5" fill="currentColor">is it "HBM"?</text></g>
+<g stroke="currentColor" stroke-width="4"><line x1="130" y1="140" x2="150" y2="140"/><line x1="250" y1="140" x2="270" y2="140"/><line x1="200" y1="190" x2="200" y2="205"/></g>
+</svg>
+<p id="chd" aria-live="polite" style="margin:8px 0 0">Tap a brick to learn what it does.</p>
+</div>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="Business plan">
+<style>
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);width:100%;margin-bottom:8px}
+.step[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+.step .num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#0b0b0b;font:700 20px "Space Grotesk",sans-serif}
+.step b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px}
+</style>
+<div class="in split">
+<div>
+<span class="kick">Business: the plan to win customers</span>
+<h2>Get in the door with modules, then swap in their own chip</h2>
+<p class="say">Big chip companies usually make the chip first and modules later. IndieSemiC is doing it <b>backwards</b>: modules first, chip later. They call it "reverse vertical integration".</p>
+<div class="easy"><b>Think of a phone and its charger.</b> Once your gadget is built around a certain module, changing it is a pain. You'd have to redesign and get new licences. So customers stick around. Later, IndieSemiC quietly puts its own chip inside the same module, and keeps the customer.</div>
+<div class="flag"><b>The catch:</b> customers picked these modules <i>because</i> the chip inside came from big, trusted brands. Switching to a brand‑new, untested chip changes how the gadget behaves, and may mean getting the licences again. Customers might not like that.</div>
+</div>
+<div>
+<div class="field" style="padding:12px;margin-bottom:12px"><svg class="pic" id="funpic" viewBox="0 0 420 120" role="img" aria-label="Four steps from module to own chip"></svg></div>
+<div id="fun"></div>
+<div class="card" id="fund" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="Market size">
+<div class="in split">
+<div>
+<span class="kick">Market: how big is the cake?</span>
+<h2>Their target markets add up to about $433 million a year</h2>
+<p class="say">The deck shows a big "$2.4 billion gap" in India. But the part they actually aim at is six kinds of gadgets. Added up, those are worth about <b>$433M a year</b> (around ₹4,000 Cr).</p>
+<div class="field">
+<div class="big" id="samshare">–</div>
+<p style="margin:.5em 0 0">That's how much of this whole cake they'd need to win by FY33 to hit their sales target of ₹1,601 Cr. It's a very big slice for a new company. Ask what other markets the plan counts on.</p>
+</div>
+<p class="small mut" style="margin-top:12px">The deck gives no source for these market numbers. Ask where they came from.</p>
+</div>
+<div>
+<h3>Each market's size ($ million per year)</h3>
+<div class="bars" id="sam"></div>
+<div class="easy" style="margin-top:14px"><b>"India imports 700–950 million chips a year"</b> counts chips, not money. Most of those chips are cheap ones, under $1 each.</div>
+</div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="Money: sales & profit">
+<style>
+#rev{display:flex;align-items:flex-end;gap:6px;height:230px;padding-top:24px;border-bottom:1px solid var(--line)}
+#rev div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+#rev i{display:block;width:100%;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
+#rev i.h{background:#2e9e60}
+#rev em{font-style:normal;font-size:12px;font-weight:600;margin-bottom:3px}
+.ax{display:flex;gap:6px}.ax span{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+#ebit{display:flex;gap:6px;margin-top:8px}#ebit span{flex:1;text-align:center;font-size:13px;padding:6px 0;border-radius:6px;background:var(--card);font-weight:600}
+#ebit span.neg{color:var(--warn)}
+#asp{width:100%;height:44px;accent-color:#2e9e60}
+</style>
+<div class="in split">
+<div>
+<span class="kick">Money: sales and profit</span>
+<h2>From ₹2 Cr of sales today to a planned ₹1,601 Cr</h2>
+<p class="say">Green bars are what really happened. Black bars are the plan. Nearly all the planned money comes from chips that don't exist yet.</p>
+<div class="flag"><b>Things that don't add up.</b> They say they sold 100,000+ modules, but total sales so far are only about ₹3 Cr. That's about ₹300 per module or less. Ask if "sold" means delivered and paid for. They also mention "$75M of deals", but those are MoUs (friendly agreements), not real orders.</div>
+<div class="card">
+<h3>How many chips is that?</h3>
+<label for="asp">If each chip sells for <b id="aspv"></b>, then to make about 60% of FY31's ₹759 Cr from chips, they need to sell:</label>
+<input type="range" id="asp" min="0.5" max="4" step="0.25" value="1">
+<div class="big" id="units"></div>
+<p class="small mut" style="margin:6px 0 0">The 60% is my guess for this calculator. The deck doesn't split FY31 sales by product.</p>
+</div>
+</div>
+<div>
+<h3>Sales per year (₹ Cr)</h3>
+<div id="rev"></div><div class="ax" id="revx"></div>
+<h3 style="margin-top:18px">Profit before tax etc. (EBITDA, ₹ Cr)</h3>
+<p class="small mut" style="margin:0 0 6px">Red = losing money. They plan to start making a profit in FY29.</p>
+<div id="ebit"></div>
+<div class="kv" style="margin-top:16px">
+<div><b>28%</b><span>profit kept on modules</span></div>
+<div><b>38%</b><span>on custom design jobs</span></div>
+<div><b>~41%</b><span>planned on own chips</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="The ₹50 Cr ask">
+<div class="in split">
+<div>
+<span class="kick">Money: what the ₹50 Cr is for</span>
+<h2>Half the money goes to getting the chip made</h2>
+<p class="say">They want <b>₹50 Cr (about $5.3M)</b>. More than half pays for finishing Sabarmati‑1 and getting it manufactured.</p>
+<div class="easy"><b>The missing number: chip "size class".</b> Factories make chips at different fineness levels, measured in nanometres (nm). Old, chunky levels like 130 nm are cheap to start. Fine levels like 28 nm can cost crores just for the stencils (masks). The deck never says which one they use, so we can't tell if ₹25 Cr is plenty or tight. Ask.</div>
+<div class="flag">If the first chips come back with a mistake, they have to fix the recipe and pay for a second batch. That's called a <b>re‑spin</b>, and it adds months and more money. Is a second try already budgeted?</div>
+<p class="small mut">Government support listed: MeitY's Design Linked Incentive (DLI) scheme, C‑DAC, GUSEC, i‑Hub Gujarat, SFAL, ChipIN. Ask how much money has actually arrived.</p>
+</div>
+<div>
+<div class="field">
+<svg class="pic" id="pie" viewBox="0 0 300 300" role="img" aria-label="Use of funds"></svg>
+</div>
+<div class="bars" id="use" style="margin-top:14px"></div>
+</div>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="Good vs risky">
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two ul{margin:0;padding-left:20px}.two li{margin-bottom:10px}
+</style>
+<div class="in">
+<span class="kick">Verdict: what's real, what's a dream</span>
+<h2>What's already real, and what's still just a plan</h2>
+<div class="two">
+<div class="field">
+<h3>✓ Real today</h3>
+<ul>
+<li>A real module business: 20+ products, 100+ customers, licences done</li>
+<li>Strong chip people on the team: ex‑Nvidia and Renesas chip designer with a PhD, ex‑Qualcomm and Micron product leader</li>
+<li>Government tailwinds: DLI scheme, access to C‑DAC's VEGA brain</li>
+<li>Semtech partnership announced publicly (July 2026)</li>
+<li>Modules give them a ready path to put their chip in front of customers</li>
+</ul>
+</div>
+<div class="card">
+<h3>✗ Still a plan</h3>
+<ul>
+<li>No real production chip yet. Only a simple shared‑tray test chip</li>
+<li>₹2 Cr sales vs a ₹1,601 Cr plan: almost all of it is in the future</li>
+<li>Must beat Chinese prices (~$1 a chip) and still make 40% profit</li>
+<li>Important parts are borrowed (brain core, radio, layout help)</li>
+<li>Schedule may already be late</li>
+<li>Chip number two adds even harder tech before chip one is out</li>
+</ul>
+</div>
+</div>
+<div class="easy" style="margin-top:16px"><b>In one line:</b> this is a bet that their first real chip works the first time, arrives on time, and is cheap enough to beat China, and that module customers will switch to it.</div>
+</div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="Word cheat‑sheet">
+<style>
+#gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+#gl div{background:var(--card);border-radius:12px;padding:12px 14px}
+#gl b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;display:block}
+</style>
+<div class="in">
+<span class="kick">Cheat‑sheet: words you'll hear on the call</span>
+<h2>Every scary word, in one simple line</h2>
+<div id="gl"></div>
+</div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="Questions to ask">
+<style>
+.qh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+ol.q{padding-left:24px;margin:0}
+ol.q li{margin-bottom:14px;max-width:82ch}
+ol.q li small{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+.grp{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:20px;margin:24px 0 10px}
+.qc{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.qq{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;font-size:18px;line-height:1.45}
+.qn{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif}
+.qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;font-size:15.5px}
+@media(max-width:800px){.qg{grid-template-columns:minmax(0,1fr)}}
+.qg div{background:var(--card);border-radius:10px;padding:10px 12px}
+.qg small{display:block;font-weight:700;font-size:13px;margin-bottom:3px;color:var(--mut)}
+.qg .ok{background:var(--field);color:var(--fk)}.qg .ok small{color:inherit}
+.qg .no small{color:var(--warn)}
+</style>
+<div class="in">
+<span class="kick">Questions for the founders</span>
+<h2>Questions for Nikul and Jinal</h2>
+<p class="say">Ask each question in the bold words. Under it you'll see why it matters, what a good answer sounds like, and what should worry you.</p>
+<div class="qh">
+<div class="opts">
+<button class="opt" aria-pressed="true" data-q="tech">Hard technical</button>
+<button class="opt" aria-pressed="false" data-q="biz">Business</button>
+</div>
+<button class="opt" id="copy" style="margin-left:auto">Copy all questions</button>
+</div>
+<div id="qs"></div>
+</div>
+</section>
+
+</main>
+
+<nav id="bot" aria-label="Previous and next">
+<button class="nb" id="prev"></button>
+<button class="nb pri" id="next"></button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const deck=$('#deck'),pgs=$$('.pg'),tabs=$('#tabs');
+let cur=0;
+tabs.innerHTML=pgs.map((p,i)=>`<button>${i?`<i>${i}</i>`:''}${p.dataset.t}</button>`).join('');
+const tb=[...tabs.children];
+const rm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(i){i=Math.max(0,Math.min(pgs.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:rm()?'auto':'smooth'});set(i)}
+function set(i){cur=i;tb.forEach((b,k)=>b.setAttribute('aria-current',k===i));tb[i].scrollIntoView({inline:'center',block:'nearest',behavior:rm()?'auto':'smooth'});$('#count').textContent=i?`Page ${i} of ${pgs.length-1}`:'Home';
+const pv=$('#prev'),nx=$('#next');pv.disabled=i===0;nx.disabled=i===pgs.length-1;pv.textContent=i?'← '+pgs[i-1].dataset.t:'← Back';nx.textContent=i<pgs.length-1?pgs[i+1].dataset.t+' →':'Done';
+pgs[i].scrollTop=0;try{history.replaceState(null,'','#p'+(i+1))}catch(e){}}
+tb.forEach((b,i)=>b.onclick=()=>go(i));
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+let stt;deck.addEventListener('scroll',()=>{clearTimeout(stt);stt=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur)set(i)},90)});
+addEventListener('resize',()=>{deck.scrollLeft=cur*deck.clientWidth});
+const hm=parseInt((location.hash.match(/^#p(\d+)$/)||[])[1]);
+set(0);if(hm>1){const i=Math.min(hm-1,pgs.length-1);requestAnimationFrame(()=>{deck.scrollLeft=i*deck.clientWidth;set(i)})}
+
+/* home */
+{const tr=$('#traces'),pins=$('#pins'),grid=$('#grid');let t='',pn='',gd='';
+for(let i=0;i<6;i++){const o=138+i*33;pn+=`<rect x="${o}" y="108" width="12" height="12" rx="2" fill="#7f9a8a"/><rect x="${o}" y="320" width="12" height="12" rx="2" fill="#7f9a8a"/><rect x="108" y="${o}" width="12" height="12" rx="2" fill="#7f9a8a"/><rect x="320" y="${o}" width="12" height="12" rx="2" fill="#7f9a8a"/>`;
+const c=o+6,j=(i%2?30:60);[`M${c} 108 V${60-i*6} H${c+(i<3?-j:j)} V10`,`M${c} 332 V${380+i*6} H${c+(i<3?-j:j)} V430`,`M108 ${c} H${60-i*6} V${c+(i<3?-j:j)} H10`,`M332 ${c} H${380+i*6} V${c+(i<3?-j:j)} H430`].forEach(d=>{t+=`<path class="tr" d="${d}"/><path class="pulse" d="${d}"/>`})}
+for(let x=0;x<7;x++)for(let y=0;y<7;y++)if((x+y)%2&&(x==0||x==6||y==0||y==6))gd+=`<rect x="${158+x*18}" y="${158+y*18}" width="10" height="10" rx="1"/>`;
+tr.innerHTML=t;pins.innerHTML=pn;grid.innerHTML=gd;
+const groups=[['Basics',['The story','What is a chip?','The layers','What is a module?']],['How chips are made',['How a chip is made','Test chip vs real chip']],['The products',['Sabarmati‑1 (their chip)','What they own','Price fight','Sabarmati‑2 (next chip)']],['Business & money',['Business plan','Market size','Money: sales & profit','The ₹50 Cr ask']],['Verdict & prep',['Good vs risky','Word cheat‑sheet','Questions to ask']]];
+const ix=n=>pgs.findIndex(p=>p.dataset.t===n);
+$('#toc').innerHTML=groups.map(([g,a])=>`<div><small>${g}</small>${a.map(n=>`<button data-go="${n}"><em>${String(ix(n)).padStart(2,'0')}</em>${n}</button>`).join('')}</div>`).join('');
+$$('[data-go]').forEach(b=>b.onclick=()=>go(ix(b.dataset.go)));}
+
+function picker(items,box,out,render,cls,lbl,onpick){box.innerHTML=items.map((it,i)=>`<button class="${cls}" aria-pressed="${i===0}">${lbl(it,i)}</button>`).join('');const bs=[...box.children];const show=i=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));out.innerHTML=render(items[i],i);onpick&&onpick(i)};bs.forEach((b,i)=>b.onclick=()=>show(i));show(0);return bs}
+
+/* p2 switches */
+let g='';for(let r=0;r<6;r++)for(let c=0;c<8;c++){const on=(r*3+c*5)%3===0;g+=`<rect x="${8+c*13.5}" y="${8+r*14}" width="10" height="10" rx="2" fill="${on?'#2e9e60':'none'}" stroke="currentColor" stroke-width="1"/>`}
+$('#sw').innerHTML=g;
+const bits=[0,0,0,0,0,0,0,0];
+const drawBits=()=>{$('#bits').innerHTML=bits.map((b,i)=>`<button aria-pressed="${!!b}" aria-label="Switch ${i+1} ${b?'on':'off'}" data-i="${i}" style="width:46px;height:72px;border-radius:10px;border:2px solid #0b0b0b;background:${b?'#0b0b0b':'#fff'};color:${b?'#b8f5d0':'#0b0b0b'};font:700 20px 'Space Grotesk',sans-serif">${b}</button>`).join('');$('#bitn').textContent=bits.reduce((a,b)=>a*2+b,0);$$('#bits button').forEach(x=>x.onclick=()=>{bits[+x.dataset.i]^=1;drawBits()})};
+drawBits();
+
+/* p3 stack */
+const L=[
+{n:'The chip',t:'Thinks',us:1,d:'The brain. It does all the thinking: counting, deciding, remembering. <b>IndieSemiC:</b> they buy these today and are building their own (Sabarmati).',e:'The chip in a smart meter that reads how much power you used'},
+{n:'The module',t:'Talks',us:1,d:'The mouth and ears. A small board with a radio chip and antenna, so the gadget can talk wirelessly. <b>IndieSemiC:</b> this is what they sell today.',e:'The tiny Bluetooth board inside a wireless mouse'},
+{n:'Small parts & plugs',t:'Carries power',d:'The plumbing. Tiny parts and connectors that move electricity and signals around. They don\'t think. They\'re cheap and anyone can make them. <b>IndieSemiC:</b> not their business.',e:'The tiny brown dots you see on any circuit board'},
+{n:'The board',t:'Holds it all',d:'The floor everything sits on: the green board with copper lines connecting all the parts. <b>IndieSemiC:</b> they use Indian partner factories to make boards for their modules.',e:'The green board inside a TV remote'}];
+picker(L,$('#stk'),$('#stkd'),x=>`<h3>${x.n}</h3><p>${x.d}</p><p class="small mut" style="margin:0">Example: ${x.e}</p>`,'lay',x=>`<span class="n">${x.n}</span><span class="tg">${x.t}</span>`).forEach((b,i)=>{if(L[i].us)b.classList.add('us')});
+
+/* p4 module */
+const H=[
+{x:170,y:118,n:'The chip (brain + radio)',d:'Bought today from big brands like Nordic, Espressif or Semtech. The whole plan is to swap this square for their own chip.'},
+{x:330,y:85,n:'Antenna',d:'The zig‑zag gold line is the antenna, like the ears and mouth of the gadget. Getting the shape exactly right decides how far the signal reaches. That takes real skill.'},
+{x:249,y:96,n:'Clock crystal',d:'A tiny heartbeat that keeps the radio in tune. If it wobbles, the gadget loses connection.'},
+{x:90,y:104,n:'Power helpers',d:'Small parts that keep the electricity smooth and clean, so batteries last longer.'},
+{x:270,y:220,n:'Metal shield + licences',d:'The silver cover stops radio noise from leaking out. Because of it, the module passes government radio tests once, and every customer skips that headache. A big reason people buy modules.'},
+{x:110,y:255,n:'Pins + software',d:'Customers solder the module on through these gold pins, and control it with IndieSemiC\'s software. Once a gadget is built around it, changing it is a pain. So customers stay.'}];
+$('#hots').innerHTML=H.map((p,i)=>`<g class="hs" tabindex="0" role="button" aria-label="${p.n}"><circle cx="${p.x}" cy="${p.y}" r="14"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle">${i+1}</text></g>`).join('');
+const hs=$$('#hots .hs');const hsh=i=>{hs.forEach((x,k)=>x.classList.toggle('on',k===i));$('#modd').innerHTML=`<h3>${i+1}. ${H[i].n}</h3><p style="margin:0">${H[i].d}</p>`};
+hs.forEach((x,i)=>{x.onclick=()=>hsh(i);x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hsh(i)}}});hsh(0);
+
+/* p5 bake */
+const ic={
+list:'<rect x="14" y="8" width="28" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 18h16M20 26h16M20 34h10" stroke="currentColor" stroke-width="3"/>',
+code:'<path d="M20 16l-10 12 10 12M36 16l10 12-10 12" fill="none" stroke="currentColor" stroke-width="4"/>',
+test:'<circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M33 33l12 12" stroke="currentColor" stroke-width="5"/>',
+map:'<rect x="8" y="8" width="40" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 22h20v-14M28 34h20M18 48V34h10" stroke="currentColor" stroke-width="3" fill="none"/>',
+send:'<path d="M8 28l40-18-14 38-8-16z" fill="none" stroke="currentColor" stroke-width="3"/>',
+fab:'<path d="M6 48V24l12 8v-8l12 8v-8l12 8V8h8v40z" fill="none" stroke="currentColor" stroke-width="3"/>',
+box:'<rect x="12" y="12" width="32" height="32" rx="3" fill="currentColor"/><path d="M6 20h6M6 28h6M6 36h6M44 20h6M44 28h6M44 36h6" stroke="currentColor" stroke-width="3"/>',
+lab:'<path d="M22 8v16L10 46h36L34 24V8M18 8h20" fill="none" stroke="currentColor" stroke-width="3"/>',
+truck:'<rect x="4" y="16" width="30" height="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 22h10l6 8v8H34z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="42" r="5" fill="currentColor"/><circle cx="42" cy="42" r="5" fill="currentColor"/>'};
+const F=[
+{i:'list',n:'Plan & buy parts',m:'Start',s:'done',w:1,k:'Writing the shopping list',d:'Decide what the chip should do, and buy ready‑made design pieces from others, like the brain core from C‑DAC. It\'s like buying ready pastry instead of making it from scratch.'},
+{i:'code',n:'Write the recipe',m:'+3 months',s:'done',w:1,k:'Writing the recipe',d:'Engineers write the chip as computer code that describes every tiny switch and wire. IndieSemiC does this part themselves.'},
+{i:'test',n:'Check for mistakes',m:'Mar \'26',s:'done',w:1,k:'Taste‑testing the batter',d:'The biggest job: test the recipe again and again before baking, because a mistake found after baking is very expensive. They also run it on a special reprogrammable chip (an FPGA) as a practice version.'},
+{i:'map',n:'Draw the layout',m:'+8 months',s:'done',w:0,k:'Turning the recipe into a factory drawing',d:'Turn the code into an actual map of where billions of switches sit on the chip. Hired partner firms in India do this for them.'},
+{i:'send',n:'Send to factory',m:'Sept \'26',s:'now',w:0,k:'Handing the recipe to the bakery',d:'Called "tape‑out". The final drawing goes to the factory. After this, any mistake means paying for a new batch. The deck (November \'26) still shows this as the current step.'},
+{i:'fab',n:'Factory prints it',m:'+13 months',s:'',w:0,k:'Baking',d:'The foundry prints the chips onto silicon wafers. This takes 2–3 months. The deck doesn\'t say which factory.'},
+{i:'box',n:'Put in a case',m:'Jan \'27',s:'',w:0,k:'Boxing the cake',d:'Each tiny chip is cut out and sealed in a small black case with metal legs (5×5 mm). Probably done by an Indian company such as Kaynes.'},
+{i:'lab',n:'Test real chips',m:'+18 months',s:'',w:1,k:'Tasting the real cake',d:'First chips come back. Does it switch on? Is it fast enough? Does it use little power? If something\'s wrong, they go back to step 2. That costs months and money.'},
+{i:'truck',n:'Make lots & sell',m:'June \'27',s:'',w:0,k:'Opening the shop',d:'Make chips in large numbers and pass reliability tests (heat, cold, long use). They hope to get their first big order around now.'}];
+picker(F,$('#bake'),$('#baked'),x=>`<p class="small mut" style="margin:0 0 4px">${x.m} · like ${x.k.toLowerCase()}</p><h3>${x.n}</h3><p><span class="who ${x.w?'':'p'}">${x.w?'Done by IndieSemiC':'Done by partners / factory'}</span></p><p style="margin:0">${x.d}</p>`,'bk',x=>`<svg viewBox="0 0 56 56">${ic[x.i]}</svg><b>${x.n}</b><small>${x.m}</small>`).forEach((b,i)=>{if(F[i].s)b.classList.add(F[i].s)});
+
+/* p6 wafer */
+const cols=['#b8f5d0','#c9d7ff','#f3d9a4','#f5b8c8','#d8c9ff','#bfe3ea'];
+const names=['IndieSemiC','Company B','Company C','Company D','Company E','Company F'];
+function wafer(mode){let s='<circle cx="180" cy="180" r="160" fill="#c9cfd6" stroke="#8a96a3" stroke-width="3"/><path d="M165 340h30" stroke="#8a96a3" stroke-width="6"/>';let k=0;for(let y=40;y<320;y+=24)for(let x=40;x<320;x+=24){const cx=x+11,cy=y+11;if((cx-180)**2+(cy-180)**2>148**2)continue;const idx=mode==='own'?0:Math.floor((Math.floor((x-40)/72)+Math.floor((y-40)/72)*2))%6;s+=`<rect x="${x}" y="${y}" width="22" height="22" rx="2" fill="${cols[idx]}" stroke="#0b0b0b" stroke-width=".6"/>`;k++}
+$('#wafer').innerHTML=s;
+$('#wleg').innerHTML=(mode==='own'?[0]:[0,1,2,3,4,5]).map(i=>`<span><i style="display:inline-block;width:12px;height:12px;border-radius:2px;background:${cols[i]};border:1px solid #0b0b0b;margin-right:5px;vertical-align:-1px"></i>${names[i]}</span>`).join('');
+$('#wtxt').innerHTML=mode==='own'?'<b>Own tray:</b> every square is your chip. Thousands per wafer, much lower cost per chip, but you pay the full set‑up cost of the stencils (masks) yourself. This is what large‑scale selling needs.':'<b>Shared tray:</b> each colour is a different company. You get only a few chips back, just enough to test. Cheap to try, but you can\'t sell from this.'}
+$$('#wopt button').forEach(b=>b.onclick=()=>{$$('#wopt button').forEach(x=>x.setAttribute('aria-pressed',x===b));wafer(b.dataset.w)});wafer('mpw');
+
+/* p7 specs */
+const S=[
+{k:'Brain size',v:'64‑bit',p:'core',e:'Like having bigger hands: it can hold bigger numbers in one go (remember the switches on page 2?). Most chips of this kind are 32‑bit, and that\'s plenty for a meter or a mouse.',q:'Why 64‑bit for simple gadgets? It takes more space on the chip, which can make it cost more.'},
+{k:'Speed',v:'200 MHz',p:'core',e:'Its heartbeat: 200 million ticks every second. Good speed for this kind of chip, about the same as popular rivals.',q:'Does it stay that fast when it\'s hot or the battery is low?'},
+{k:'Working memory',v:'512 KB',p:'ram',e:'Like the desk you work on: things it\'s busy with right now. 512 KB is a big desk for a chip this small.',q:''},
+{k:'Storage',v:'up to 8 MB',p:'flash',e:'Like a bookshelf: it keeps the program even when the power is off. 8 MB in such a tiny chip probably means a separate little memory chip tucked inside, which costs extra.',q:'Is the storage built in, or a separate chip inside the package? What does it add to the price?'},
+{k:'Power',v:'under 10 mW',p:'pwr',e:'Very little power. A small LED bulb uses about 100 times more. Great for gadgets that run on batteries for years.',q:'Under what conditions was this measured? And how little does it use when "asleep"?'},
+{k:'"AI‑ready"',v:'AI‑ready',p:'ram',e:'Means it might run very small AI tasks, like spotting a strange pattern in meter readings. Without special AI parts inside, this is mostly a marketing word.',q:'Is there any special AI hardware, or is it just the big memory?'},
+{k:'Size',v:'5 × 5 mm',p:'pkg',e:'About the size of a peppercorn, in a cheap, common case. Good for low prices.',q:''}];
+const S1=`<rect x="40" y="30" width="320" height="240" rx="18" fill="#0b0b0b"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${60+i*38}" y="16" width="14" height="14" fill="#999"/><rect x="${60+i*38}" y="270" width="14" height="14" fill="#999"/>`).join('')}
+<g data-p="core"><rect x="66" y="56" width="130" height="110" rx="10"/><text x="131" y="106" text-anchor="middle" font-size="15" font-weight="700">Brain</text><text x="131" y="126" text-anchor="middle" font-size="12">64‑bit · 200 MHz</text></g>
+<g data-p="ram"><rect x="210" y="56" width="124" height="52" rx="10"/><text x="272" y="87" text-anchor="middle" font-size="13" font-weight="700">Desk · 512 KB</text></g>
+<g data-p="flash"><rect x="210" y="116" width="124" height="50" rx="10"/><text x="272" y="146" text-anchor="middle" font-size="13" font-weight="700">Shelf · 8 MB</text></g>
+<g data-p="pwr"><rect x="66" y="180" width="130" height="66" rx="10"/><text x="131" y="210" text-anchor="middle" font-size="13" font-weight="700">Power control</text><text x="131" y="228" text-anchor="middle" font-size="12">&lt; 10 mW</text></g>
+<g data-p="pkg"><rect x="210" y="180" width="124" height="66" rx="10"/><text x="272" y="210" text-anchor="middle" font-size="13" font-weight="700">Case</text><text x="272" y="228" text-anchor="middle" font-size="12">5 × 5 mm</text></g>`;
+$('#s1pic').innerHTML=S1;
+const hl=p=>$$('#s1pic g[data-p]').forEach(g=>{const on=g.dataset.p===p;g.querySelector('rect').setAttribute('fill',on?'#b8f5d0':'#2a2a2a');g.querySelectorAll('text').forEach(t=>t.setAttribute('fill',on?'#0b0b0b':'#e8e8e8'))});
+picker(S,$('#specs'),$('#specd'),x=>`<h3>${x.k}: ${x.v}</h3><p>${x.e}</p>${x.q?`<p class="small" style="margin:0"><b>Ask:</b> ${x.q}</p>`:''}`,'sp',x=>`<small>${x.k}</small><b>${x.v}</b><span class="small">Tap to explain</span>`,i=>hl(S[i].p));
+
+/* p9 ladder */
+const P=[['Tracking tags',0.64],['Home appliances',0.78],['Keyboards & mice',1.00],['Factory machines',1.00],['Smart meters',1.06],['Drones',5.60]];
+(function(){const W=420,x0=150,x1=355,mx=6;let s=`<line x1="${x0}" y1="270" x2="${x1}" y2="270" stroke="currentColor"/>`;
+[0,1,2,3,4,5,6].forEach(v=>{const x=x0+(x1-x0)*v/mx;s+=`<line x1="${x}" y1="20" x2="${x}" y2="270" stroke="currentColor" stroke-opacity=".15"/><text x="${x}" y="290" text-anchor="middle" font-size="12" fill="currentColor">$${v}</text>`});
+s+=`<rect x="${x0}" y="20" width="${(x1-x0)/mx}" height="250" fill="#0b0b0b" fill-opacity=".08"/><text x="${x0+4}" y="16" font-size="11.5" fill="currentColor">under $1 zone</text>`;
+P.forEach(([n,v],i)=>{const y=44+i*38,x=x0+(x1-x0)*v/mx;s+=`<text x="${x0-10}" y="${y+5}" text-anchor="end" font-size="13" fill="currentColor">${n}</text><line x1="${x0}" y1="${y}" x2="${x}" y2="${y}" stroke="currentColor" stroke-width="3"/><circle cx="${x}" cy="${y}" r="7" fill="#0b0b0b" stroke="#b8f5d0" stroke-width="2"/><text x="${x+12}" y="${y+5}" font-size="13" font-weight="700" fill="currentColor">$${v.toFixed(2)}</text>`});
+$('#ladder').innerHTML=s})();
+
+/* p10 chiplet */
+const C={cpu:'Brain brick: the thinking part, reused from Sabarmati‑1. This is where IndieSemiC\'s own work should be.',disp:'Screen brick: sends pictures to a display, like the screen on a smart fridge or a car dashboard.',cam:'Camera brick: turns what a camera sensor sees into a clean photo (4–8 megapixels). This is hard tech, usually bought from others. Their CCTV partner Prizor fits here.',mem:'Memory brick: the deck calls it "HBM", the super‑expensive memory used in AI supercomputers. A cheap screen chip would normally use cheaper memory. Ask what they mean.'};
+$$('#chiplet .cp').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');const f=()=>{$('#chd').textContent=C[g.dataset.k]};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter')f()}});
+
+/* p11 funnel */
+const U=[
+{n:'Get in the door',s:'Design jobs or shops',d:'A customer either pays IndieSemiC to design something for them (called <b>NRE</b>, a one‑time design fee) or buys modules from a shop (a distributor). Either way, IndieSemiC is now inside the customer\'s product.'},
+{n:'Get built in',s:'Module + software inside',d:'Their module and software become part of the customer\'s gadget design. Swapping them out later would be painful.'},
+{n:'Become the habit',s:'Used in every product',d:'The customer\'s next gadgets use the same module too. Now IndieSemiC sits in many of that customer\'s products.'},
+{n:'Swap the chip',s:'Their own chip inside',d:'Replace the bought chip with Sabarmati: first inside the module, then sold as a chip on its own. Higher price, more profit. <b>The whole plan depends on this step working.</b>'}];
+const fp=i=>{let s='';U.forEach((u,k)=>{const x=10+k*103,on=k===i;s+=`<rect x="${x}" y="20" width="90" height="80" rx="12" fill="${on?'#0b0b0b':'var(--bg)'}" stroke="currentColor" stroke-width="2"/>`+
+(k<3?`<rect x="${x+25}" y="38" width="40" height="34" rx="5" fill="#1f5c3d"/><rect x="${x+37}" y="47" width="16" height="16" rx="2" fill="#777"/>`:`<rect x="${x+25}" y="38" width="40" height="34" rx="5" fill="#1f5c3d"/><rect x="${x+37}" y="47" width="16" height="16" rx="2" fill="#b8f5d0"/>`)+
+`<text x="${x+45}" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="${on?'#b8f5d0':'currentColor'}">Step ${k+1}</text>`+(k<3?`<text x="${x+95}" y="64" font-size="16" fill="currentColor">›</text>`:'')});$('#funpic').innerHTML=s};
+picker(U,$('#fun'),$('#fund'),x=>`<h3>${x.n}</h3><p style="margin:0">${x.d}</p>`,'step',(x,i)=>`<span class="num">${i+1}</span><span><b>${x.n}</b><br><span class="small mut">${x.s}</span></span>`,fp);
+
+/* p12 market */
+const M=[['Home appliances',175],['Keyboards & mice',96],['Factory machines',85],['Smart meters',38.7],['Tracking tags',35.3],['Drones',2.8]];
+const tot=M.reduce((a,b)=>a+b[1],0);
+$('#sam').innerHTML=M.map(([n,v])=>`<div class="br"><span>${n}</span><span class="t"><i style="width:${v/175*100}%"></i></span><span>$${v}</span></div>`).join('')+`<div class="br"><b>Total</b><span></span><span>$${tot.toFixed(0)}</span></div>`;
+const fx=50e7/5.3e6;
+$('#samshare').textContent=Math.round(1601e7/fx/1e6/tot*100)+'% of the cake';
+
+/* p13 money */
+const R=[['FY24',0,1],['FY25',1,1],['FY26',2,1],['FY27',5],['FY28',40],['FY29',219],['FY30',470],['FY31',759],['FY32',1189],['FY33',1601]];
+$('#rev').innerHTML=R.map(([y,v,h])=>`<div><em>${v}</em><i class="${h?'h':''}" style="height:${v/1601*100}%"></i></div>`).join('');
+$('#revx').innerHTML=R.map(r=>`<span>${r[0].slice(2)}</span>`).join('');
+const E=[['27',-3],['28',-7],['29',21],['30',72],['31',157],['32',287],['33',398]];
+$('#ebit').innerHTML=E.map(([y,v])=>`<span class="${v<0?'neg':''}">${v}<br><small class="mut" style="font-weight:400">FY${y}</small></span>`).join('');
+const calc=()=>{const a=+$('#asp').value;$('#aspv').textContent='$'+a.toFixed(2)+' (≈₹'+Math.round(a*fx/1)+')';const n=759e7*0.6/fx/a;$('#units').textContent=Math.round(n/1e6)+' million chips a year'};
+$('#asp').oninput=calc;calc();
+
+/* p14 pie */
+const Wf=[['Making the chip',51,'#0b0b0b'],['Stock of products',18,'#2e9e60'],['Salaries',13,'#2b59c3'],['Buying design pieces',11,'#c98a1a'],['Lab equipment',5,'#8a8a8a'],['Licences & tests',2,'#d0d0d0']];
+(function(){let a=-Math.PI/2,s='';Wf.forEach(([n,p,c])=>{const b=a+p/100*2*Math.PI,l=p>50?1:0,r=120,cx=150,cy=150;s+=`<path d="M${cx} ${cy}L${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}A${r} ${r} 0 ${l} 1 ${cx+r*Math.cos(b)} ${cy+r*Math.sin(b)}Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;a=b});s+='<circle cx="150" cy="150" r="58" fill="var(--field)"/><text x="150" y="146" text-anchor="middle" font-size="26" font-weight="700" font-family="Space Grotesk" fill="currentColor">₹50 Cr</text><text x="150" y="168" text-anchor="middle" font-size="12" fill="currentColor">~$5.3M</text>';$('#pie').innerHTML=s})();
+$('#use').innerHTML=Wf.map(([n,p,c])=>`<div class="br"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${c};margin-right:6px;vertical-align:-1px"></i>${n}</span><span class="t"><i style="width:${p/51*100}%;background:${c}"></i></span><span>₹${(p/2).toFixed(1)} Cr</span></div>`).join('');
+
+/* p16 glossary */
+const G=[['Chip / semiconductor','A tiny brain made of billions of on/off switches'],['SoC (System on Chip)','A whole mini‑computer squeezed onto one chip'],['Microcontroller (MCU)','A small, cheap chip that does one job all day, like running a fan'],['Module','A ready‑made mini‑board (chip + antenna + parts) that lets a gadget talk wirelessly'],['Fabless','A company that designs chips but pays a factory to make them'],['Foundry','The giant factory that makes chips, like TSMC'],['Wafer','The round silicon plate chips are printed on, like a cookie tray'],['Tape‑out','Sending the finished chip design to the factory. The point of no return'],['MPW','Sharing one wafer with other companies to test cheaply, like a carpool'],['Re‑spin','Fixing a mistake and making the chip again. Costs months and money'],['RTL','The computer code that describes a chip\'s design'],['FPGA','A reprogrammable chip used to test a design before making it for real'],['RISC‑V','A free "language" for chip brains. ARM is the paid one'],['64‑bit / 32‑bit','How big a number the chip handles in one go. Bigger = more power, more cost'],['MHz','How fast the chip\'s heartbeat ticks. 200 MHz = 200 million ticks a second'],['SRAM / Flash','Desk memory (fast, for now) / bookshelf memory (kept when power is off)'],['nm (process node)','How fine the factory prints. Smaller = better but much pricier'],['Chiplet','Small chips snapped together like Lego in one package'],['SiP','Several chips sealed inside one case'],['NRE','A one‑time fee a customer pays for custom design work'],['BOM','Bill of materials: the total cost of all the parts in a product'],['ASP','Average selling price of one chip'],['Gross margin','The share of the price you keep after paying to make the product'],['DLI scheme','Government money that helps Indian chip design startups'],['LoRa','A slow but very long‑range radio, great for far‑away meters'],['HBM','Super‑expensive stacked memory used in AI supercomputers']];
+$('#gl').innerHTML=G.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+
+/* p17 questions */
+const Q={tech:[
+['A. Is the chip really being made?',[
+{q:'Has Sabarmati‑1 actually been sent to the factory yet? Your plan said September. If yes, which factory is making it, and what printing size (nm) did you pick?',w:'Sending the design to the factory ("tape‑out") is the point of no return. Until then, the chip is only a plan on a computer. The printing size decides the cost: older, bigger sizes are cheap, newer, smaller ones cost a lot more.',g:'A clear date, a named factory (for example TSMC, UMC, GlobalFoundries or SCL Mohali), a size such as 40 nm or 130 nm, and when chips come back.',b:'"Very soon", no factory named, or "we can\'t share that".'},
+{q:'Your first test chip used the free Caravel kit on a shared tray. Did those chips come back from the factory? Did they switch on and work?',w:'This was their practice run. If it worked, the team has shown it can take a design all the way to a real chip. The company that ran those shared trays (Efabless) shut down in 2025, so check what happened to their chips.',g:'"Yes, they came back in [month], here\'s what worked and what we learned."',b:'Chips never came back, or "we didn\'t test them".'},
+{q:'How much of that test chip is actually used in Sabarmati‑1?',w:'The test chip was small and 32‑bit. Sabarmati‑1 is 64‑bit and much bigger. If almost nothing carries over, the real chip is basically a first attempt.',g:'They name specific parts that were reused or proven, like their bus design, memory control or test setup.',b:'Vague answers like "the whole experience helped".'},
+{q:'If the first batch of chips has a mistake, do you have money and time to fix it and make a second batch?',w:'First chips often have bugs. Fixing one means a new batch, called a "re‑spin". It can add 4–6 months and crores of rupees. The deck mentions a "dual‑batch tape‑out", so ask what that means.',g:'"Yes, the second batch is already in the ₹50 Cr budget, and it costs about ₹X."',b:'"Our design won\'t have mistakes." Nobody can promise that.'}]],
+['B. What do they really own?',[
+{q:'Which parts of the chip did your own team design, and which did you borrow or buy? Can you show us a simple list?',w:'News reports say the brain inside comes from C‑DAC (a government lab) and the radio from Semtech (a US company). What they built themselves is what they truly own, and it\'s what makes the company worth more.',g:'A clear list, for example: "brain core from C‑DAC; we built the memory system, power control, connections and all the software."',b:'"Everything is ours," even though the news says otherwise.'},
+{q:'Do you pay C‑DAC and Semtech anything for using their parts, either once or on every chip you sell?',w:'If they pay a fee on every chip sold, that eats into the profit on each one. Rules on who can use the design also matter.',g:'Clear terms, for example "free for Indian startups" or "₹X per chip", with nothing stopping them from selling abroad.',b:'They don\'t know, or the deal isn\'t signed yet.'},
+{q:'Is Sabarmati‑1 one single chip, or two chips (yours plus Semtech\'s radio) sealed in one case?',w:'The deck calls it one chip ("SoC"). The Semtech news calls it two chips in one case ("SiP"). Two chips cost more to make and depend on Semtech supplying their part.',g:'A straight answer, plus what Semtech\'s chip costs them for each unit.',b:'They avoid the question, or the two answers don\'t match.'},
+{q:'Who draws the final physical map of the chip? Could your own team do it if that partner left?',w:'They hire outside firms for this step. If that firm stops working with them, the chip could get stuck.',g:'"Partner X does it, but two of our people work alongside them and are learning it."',b:'Fully dependent on one outside firm, with no backup.'}]],
+['C. Does the chip do what they say?',[
+{q:'Why did you choose a 64‑bit brain for simple gadgets like meters and keyboards, when most rivals use 32‑bit?',w:'A bigger brain takes more space on the chip, and more space usually means a higher price. Customers in these markets care most about price.',g:'A clear customer need (for example security, or future features), and proof that the extra cost is tiny.',b:'"64 is better than 32." That\'s a marketing line, not a reason.'},
+{q:'Is the "under 10 mW" power figure from a real chip, or from computer simulation? How much power does it use when sleeping?',w:'Meters and trackers sleep most of the time, so sleep power decides how long the battery lasts. Numbers from simulation are often more optimistic than real chips.',g:'"Simulated for now, at 200 MHz and 1.1 V. Sleep is about X microamps, similar to STM32L."',b:'No conditions given, or no sleep figure at all.'},
+{q:'Is the 8 MB storage built into your chip, or a separate memory chip inside the case? Who supplies it, and how much does it add to the cost?',w:'A separate memory chip adds cost and needs a supplier. That matters a lot when the whole chip should sell for about $1.',g:'They name the supplier and give the added cost in rupees or cents.',b:'They haven\'t worked out the cost yet.'},
+{q:'What makes the chip "AI‑ready"? Does it have special AI parts, or just a lot of memory? Can you show it running a small AI task?',w:'"AI‑ready" is often just a buzzword. Real AI ability needs special hardware inside the chip, or at least a demo that works.',g:'A specific feature and a demo or benchmark number.',b:'"It has enough memory for AI." That isn\'t really AI hardware.'}]],
+['D. Software and chip number two',[
+{q:'If a customer uses an STM32 chip today, how many weeks would it take them to move their software to your chip? What tools do you give them?',w:'For these chips, good, easy software tools often matter more than the chip itself. If switching is hard, customers won\'t bother.',g:'"About 2–4 weeks. We give a ready kit, examples and free engineering help."',b:'"Months", or "we\'re still building the tools".'},
+{q:'For Sabarmati‑2, who will put the Lego‑like chip pieces together, and is that possible in India today? And do you really mean HBM memory?',w:'Joining chiplets needs special, costly packaging that India barely has. HBM is super‑expensive memory used in AI supercomputers, and it would be very odd in a cheap screen chip.',g:'They name a packaging partner, and say "regular DRAM, not HBM. That was a wording mistake."',b:'No partner named, or they insist on HBM without being able to explain the cost.'}]]],
+biz:[
+['A. Price and profit',[
+{q:'How much will one Sabarmati‑1 chip cost you to make, and how much will you sell it for? Please give numbers for 1 lakh, 10 lakh and 1 crore chips.',w:'Your own market numbers say a chip sells for around $1 (about ₹85) in most of these markets. Making it cheaply enough to keep 40% as profit is the hardest part of the whole plan.',g:'A clear cost breakdown (chip, memory, case, testing) that gets cheaper with volume, for example "₹50 to make, sells for ₹85".',b:'No numbers, or a price far above what the market pays.'},
+{q:'Chinese chips like GD32, CH32 and ESP32 are very cheap and already popular. Why would a customer pick yours instead?',w:'Customers mostly buy on price and how easy a chip is to use. "Made in India" helps, but it may not be enough on its own.',g:'Concrete reasons, for example government buyers who need Indian chips, a better package deal with their modules, or faster local support. Even better: a customer who has already said yes because of these.',b:'Only "Make in India" or "patriotism".'}]],
+['B. Are the customers real?',[
+{q:'You say you\'ve sold over 1 lakh modules, but total sales so far are only about ₹3 Cr. How do these two numbers fit together? What\'s your average price per module?',w:'₹3 Cr divided by 1 lakh is about ₹300 per module or less, which is low. "Sold" might mean ordered but not yet paid for. It\'s a simple way to check if numbers are being stretched.',g:'A clear explanation, for example "70,000 delivered and paid at ₹350 each, and 30,000 ordered for next quarter."',b:'They get confused, or the explanation keeps changing.'},
+{q:'You mention about $75M (around ₹700 Cr) of opportunity from MoUs. How much of that is real signed orders with a quantity and a price?',w:'An MoU is like a friendly handshake, not a promise to buy. Several of the names (Nordic, GlobalFoundries, C‑DAC) look like suppliers or partners, not buyers.',g:'"₹X Cr is in signed purchase orders or letters of intent. The rest is partnerships."',b:'"All of it will turn into revenue" with nothing signed.'},
+{q:'Who are your top 5 customers, and what share of your sales do they make? Has any of them agreed in writing to try your new chip?',w:'If one or two customers make up most of the sales, losing them would hurt badly. A written promise to test the chip is the best early proof the chip will sell.',g:'Sales spread across many customers, and at least one or two written letters to test Sabarmati‑1.',b:'One customer is half the sales, and nobody has promised to test the chip.'}]],
+['C. Will customers switch to the new chip?',[
+{q:'Your customers bought your modules partly because the chip inside is from a big brand they trust. Why would they accept your new, untested chip inside instead?',w:'This is the heart of their plan. Swapping the chip changes how the gadget behaves, and customers may worry about quality.',g:'"Customer X is already testing early samples and agreed to switch if we pass these tests." Real names, real steps.',b:'"Customers won\'t notice the difference."'},
+{q:'If a customer switches to the module with your chip inside, do they have to get government radio licences again? Who pays for that, and how long does it take?',w:'New licences (FCC, CE, WPC) cost money and take months. If customers have to pay, many won\'t switch.',g:'"We get the module certified ourselves, so customers don\'t need to redo anything."',b:'They haven\'t thought about it.'},
+{q:'Smart meter and factory customers usually take 1–2 years to approve a new chip. Does your plan for FY28 already count on those approvals?',w:'Meters go through utility tenders and government quality tests (BIS). If the plan assumes quick wins, the sales numbers may be too optimistic.',g:'They know the approval steps and have already started some.',b:'"They\'ll buy as soon as the chip is ready."'}]],
+['D. The plan and the money',[
+{q:'Your sales go from ₹5 Cr in FY27 to ₹219 Cr in FY29, about 40 times more in two years. What has to happen for that? How much of it is already agreed with customers?',w:'This is a very steep jump. You want to know if it\'s built on real customers or just hope.',g:'A list of named customers, expected volumes and prices that add up to the number.',b:'"The market is huge" with no customer list behind it.'},
+{q:'How many months will this ₹50 Cr last? What do you need to have achieved before raising money again, and how much will chip number two cost?',w:'Chips eat money and take time. If the money runs out before the chip is selling, the company is in trouble.',g:'"About 24 months. By then the chip is working and we have first orders. S2 will need about ₹X Cr more."',b:'They don\'t know their runway, or S2 has no budget.'},
+{q:'How much government support (like the DLI scheme) has been approved, and how much money has actually reached your bank account? Are there any conditions attached?',w:'Approved and received are very different things. Some schemes come with rules about where you can build or who owns the design.',g:'Exact amounts: approved ₹X, received ₹Y, plus the main conditions.',b:'"It\'s being processed," with no money received yet.'},
+{q:'Are your top chip experts (the SoC design lead and the technology lead) working with you full‑time? Do they own shares in the company?',w:'The chip depends on these people. If they\'re part‑time advisers, they could leave at the worst moment.',g:'"Full‑time, and both hold shares or ESOPs."',b:'"They help us when needed," or they hold no shares.'}]]]};
+let qk='tech';
+const rq=()=>{let n=0;$('#qs').innerHTML=Q[qk].map(([g,a])=>`<div class="grp">${g}</div>`+a.map(x=>{n++;return `<div class="qc"><div class="qq"><span class="qn">${n}</span><b>${x.q}</b></div><div class="qg"><div><small>Why ask this</small>${x.w}</div><div class="ok"><small>A good answer sounds like</small>${x.g}</div><div class="no"><small>Warning sign</small>${x.b}</div></div></div>`}).join('')).join('')};
+$$('[data-q]').forEach(b=>b.onclick=()=>{qk=b.dataset.q;$$('[data-q]').forEach(x=>x.setAttribute('aria-pressed',x===b));rq()});rq();
+$('#copy').onclick=async()=>{let t='IndieSemiC: questions for the founders\n';for(const k of ['tech','biz']){t+=`\n${k==='tech'?'TECHNICAL':'BUSINESS'}\n`;let n=0;for(const [g,a] of Q[k]){t+=`\n${g}\n`;for(const x of a)t+=`${++n}. ${x.q}\n   Why: ${x.w}\n   Good answer: ${x.g}\n   Warning sign: ${x.b}\n`}}try{await navigator.clipboard.writeText(t);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy blocked'}setTimeout(()=>$('#copy').textContent='Copy all questions',1800)};
+}
+</script>
+</body>
+</html>
